@@ -1,0 +1,206 @@
+/* ============================================================
+   Module-specific styles (appointments, water, contacts, settings)
+   ============================================================ */
+
+/* Appointment type badges */
+.appt-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+.appt-type-doctor { background: var(--color-primary-100); color: var(--color-primary-700); }
+.appt-type-hospital { background: var(--color-secondary-100); color: var(--color-secondary-700); }
+.appt-type-blood_test { background: var(--color-danger-100); color: var(--color-danger-700); }
+.appt-type-vaccination { background: var(--color-warning-100); color: var(--color-warning-600); }
+.appt-type-custom { background: var(--color-gray-200); color: var(--color-gray-700); }
+
+/* Water tracker */
+.water-tracker {
+  text-align: center;
+  padding: var(--space-6);
+}
+.water-glasses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+}
+.water-glass {
+  width: 56px;
+  height: 72px;
+  border-radius: 8px 8px 14px 14px;
+  border: 3px solid var(--color-accent-500);
+  background: var(--color-gray-100);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.3s, box-shadow 0.3s;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+.water-glass:hover { transform: scale(1.06); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3); }
+.water-glass.filled {
+  background: linear-gradient(180deg, var(--color-accent-500) 0%, var(--color-accent-600) 100%);
+  border-color: var(--color-accent-600);
+}
+.water-glass.filled::after {
+  content: '✓';
+  color: var(--color-white);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.water-progress-ring {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto var(--space-4);
+  position: relative;
+}
+.water-progress-ring svg {
+  transform: rotate(-90deg);
+}
+.water-progress-ring .water-progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.water-progress-ring .water-progress-num {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-accent-600);
+}
+.water-progress-ring .water-progress-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* Relationship badge */
+.rel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+/* Stock badge */
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+.stock-ok { background: var(--color-secondary-100); color: var(--color-secondary-700); }
+.stock-low { background: var(--color-warning-100); color: var(--color-warning-600); }
+.stock-out { background: var(--color-danger-100); color: var(--color-danger-700); }
+
+/* Notification category toggles */
+.notif-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+  gap: var(--space-4);
+}
+.notif-row:last-child { border-bottom: none; }
+.notif-row-label { font-weight: 700; }
+.notif-row-hint { font-size: var(--font-size-sm); color: var(--text-muted); margin-top: var(--space-1); }
+
+/* Range slider for alarm volume */
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+  outline: none;
+  margin-top: var(--space-4);
+}
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary-600);
+  cursor: pointer;
+  border: 3px solid var(--color-white);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition);
+}
+.range-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.range-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary-600);
+  cursor: pointer;
+  border: 3px solid var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+/* Custom toggle switch */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--color-gray-300);
+  border-radius: var(--radius-full);
+  transition: background var(--transition);
+}
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 3px;
+  top: 3px;
+  background: var(--color-white);
+  border-radius: 50%;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+.toggle input:checked + .toggle-slider {
+  background: var(--color-secondary-600);
+}
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+.toggle input:focus-visible + .toggle-slider {
+  box-shadow: var(--shadow-focus);
+}
+.toggle input:disabled + .toggle-slider { opacity: 0.5; }

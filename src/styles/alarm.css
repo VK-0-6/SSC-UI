@@ -1,0 +1,133 @@
+/* ============================================================
+   Alarm — fullscreen medicine reminder dialog
+   ============================================================ */
+
+.alarm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  animation: alarmFadeIn 0.2s ease;
+}
+
+@keyframes alarmFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.alarm-card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  max-width: 440px;
+  width: 100%;
+  padding: var(--space-7) var(--space-6);
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(220, 38, 38, 0.3);
+  animation: alarmShake 0.5s ease;
+  border: 3px solid var(--color-danger-500);
+}
+
+@keyframes alarmShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.alarm-pill-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--space-5);
+  border-radius: 50%;
+  background: var(--color-danger-500);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: alarmPulse 1s ease-in-out infinite;
+}
+
+.alarm-pill-icon .icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+@keyframes alarmPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  50% { transform: scale(1.08); box-shadow: 0 0 0 16px rgba(239, 68, 68, 0); }
+}
+
+.alarm-title {
+  font-size: var(--font-size-xl);
+  color: var(--color-danger-700);
+  margin-bottom: var(--space-3);
+  line-height: 1.2;
+}
+
+.alarm-med-name {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+.alarm-med-details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-base);
+  color: var(--text-muted);
+}
+
+.alarm-purpose::before {
+  content: '·';
+  margin-right: var(--space-2);
+}
+
+.alarm-body {
+  font-size: var(--font-size-lg);
+  color: var(--text-muted);
+  margin-bottom: var(--space-6);
+  line-height: 1.5;
+}
+
+.alarm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.alarm-btn-take {
+  min-height: 72px;
+  font-size: var(--font-size-lg);
+}
+
+.alarm-snooze-hint {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-warning-600);
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .alarm-card {
+    padding: var(--space-6) var(--space-5);
+  }
+  .alarm-pill-icon {
+    width: 64px;
+    height: 64px;
+  }
+  .alarm-pill-icon .icon svg {
+    width: 32px;
+    height: 32px;
+  }
+}
